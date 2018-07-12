@@ -54,7 +54,7 @@ docker-machine ip
 
 - コンテナ`esp-hp-build-container`の`/opt/esp-hp/dist`配下のファイル一式を、ローカルの`esp-hp/dist`に転送
 ```
-docker cp esp-hp-build:/opt/esp-hp/dist/. ./dist
+docker cp esp-hp-build-container:/opt/esp-hp/dist/. ./dist
 ```
 - `esp-hp/dist`配下のファイル一式をそのまま本番環境の`htdocs`にアップロード
 
