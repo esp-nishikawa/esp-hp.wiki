@@ -90,10 +90,12 @@ docker create -it --name esp-hp-build-container -p 8080:8080 espnishikawa/esp-hp
 docker cp src/. esp-hp-build-container:/opt/esp-hp/src
 ```
 
-### コンテナ起動
+### コンテナ起動・接続
 - コンテナ`esp-hp-build-container`を起動して接続
 ```
-docker start -a esp-hp-build-container
+docker start esp-hp-build-container
+docker attach esp-hp-build-container
+[Enter]
 ```
 
 ### 確認用ビルド
