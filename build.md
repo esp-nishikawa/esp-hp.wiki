@@ -34,7 +34,7 @@ docker build -t esp-hp-build-image .
 ```
 
 - 上記実行すると、ベースとなるビルド環境のイメージが[Docker Hub](https://hub.docker.com/r/espnishikawa/esp-hp-build/)からダウンロードされる
-<br>※接続に失敗する場合は、仮想マシンの再起動と設定のリフレッシュをしてみる
+<br>※接続に失敗する場合は、以下で仮想マシンの再起動と設定のリフレッシュをしてみる
 ```
 docker-machine restart default
 eval $(docker-machine env default)
@@ -47,7 +47,7 @@ eval $(docker-machine env default)
 docker run -id --name esp-hp-build-container -p 8080:8080 esp-hp-build-image
 ```
 - 起動後、ブラウザで`http://192.168.99.100:8080`にアクセスすると動作確認できる
-<br>※`192.168.99.100`の部分は仮想マシンのIPアドレスなので以下で調べる
+<br>※`192.168.99.100`の部分は仮想マシンのIPアドレスなので以下で調べられる
 ```
 docker-machine ip
 ```
