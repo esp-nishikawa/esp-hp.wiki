@@ -11,6 +11,8 @@
 
 - `Docker Quickstart Terminal`を立ち上げる
 
+    - CPUの仮想化機能が有効になっていない場合はエラーになるので、BIOSの設定で有効にしてください。
+
 ### ソースの準備
 
 - [Git Hub](https://github.com/esp-nishikawa/esp-hp)から`Clone or download`→`Download ZIP`を選択して
