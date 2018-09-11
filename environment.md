@@ -55,6 +55,7 @@ docker push espnishikawa/esp-hp-build:latest
 - パッケージの更新
 ```
 docker run -it --name esp-hp-build -p 8080:8080 espnishikawa/esp-hp-build:latest /bin/bash
+npm update -g
 cd /opt/esp-hp
 npm update
 ```
