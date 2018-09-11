@@ -51,3 +51,10 @@ docker commit esp-hp-build espnishikawa/esp-hp-build:latest
 docker login
 docker push espnishikawa/esp-hp-build:latest
 ```
+
+- パッケージの更新
+```
+docker run -it --name esp-hp-build -p 8080:8080 espnishikawa/esp-hp-build:latest /bin/bash
+cd /opt/esp-hp
+npm update
+```
