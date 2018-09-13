@@ -30,7 +30,7 @@ cd "C:\Users\Public\Downloads\esp-hp"
 
 - イメージ`esp-hp-build-image`を作成
 ```
-docker build -t esp-hp-build-image .
+docker build --pull -t esp-hp-build-image .
 ```
 
 - 上記実行すると、ベースとなるビルド環境のイメージが[Docker Hub](https://hub.docker.com/r/espnishikawa/esp-hp-build/)からダウンロードされる
@@ -75,7 +75,6 @@ docker rm esp-hp-build-container
 - イメージの削除
 ```
 docker rmi esp-hp-build-image
-docker rmi espnishikawa/esp-hp-build
 ```
 
 ***
