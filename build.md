@@ -75,6 +75,7 @@ docker rm esp-hp-build-container
 - イメージの削除
 ```
 docker rmi esp-hp-build-image
+docker rmi espnishikawa/esp-hp-build
 ```
 
 ***
