@@ -38,6 +38,7 @@ cd /opt/esp-hp
 npm install
 npm install babel-polyfill --save
 npm install gsap --save
+npm install axios --save
 exit
 ```
 
