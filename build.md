@@ -60,6 +60,10 @@ docker cp esp-hp-build-container:/opt/esp-hp/dist/. ./dist
 ```
 - `esp-hp/dist`配下のファイル一式をそのまま本番環境の`htdocs`にアップロード
 
+### 気になる場合はコードを修正
+- TOPページの画像がずれる
+<br>dist/static/js/vendor.xxx.js：`(this.windowBottom-this.elOffsetTop)`⇒`(this.windowBottom-this.$el.offsetTop)`
+
 ### 後始末
 
 - コンテナの停止
