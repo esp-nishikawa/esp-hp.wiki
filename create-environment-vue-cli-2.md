@@ -1,8 +1,8 @@
-# ビルド環境構築時のメモ
+# ビルド環境構築時のメモ（Vue CLI 2）
 
 - コンテナの作成・起動
 ```
-docker run -it --name esp-hp-build -p 8080:8080 node /bin/bash
+docker container run -it --name esp-hp-build -p 8080:8080 node /bin/bash
 ```
 
 - vue-cliインストール
@@ -39,24 +39,32 @@ npm install
 npm install babel-polyfill --save
 npm install gsap --save
 npm install axios --save
+```
+
+- 既存のソースを削除
+```
+rm -rf src/*
 exit
+```
+
+- 入れておきたいファイルをコピー
+```
+docker container cp index.html esp-hp-build:/opt/esp-hp/index.html
 ```
 
 - Dockerイメージの作成
 ```
-docker commit esp-hp-build espnishikawa/esp-hp-build:latest
+docker container commit esp-hp-build espnishikawa/esp-hp-build:latest
 ```
 
 - Docker Hubにアップロード
 ```
 docker login
-docker push espnishikawa/esp-hp-build:latest
+docker image push espnishikawa/esp-hp-build:latest
 ```
 
-- パッケージの更新
+- コンテナの停止・削除
 ```
-docker run -it --name esp-hp-build -p 8080:8080 espnishikawa/esp-hp-build:latest /bin/bash
-npm update -g
-cd /opt/esp-hp
-npm update
+docker container stop esp-hp-build
+docker container rm esp-hp-build
 ```
