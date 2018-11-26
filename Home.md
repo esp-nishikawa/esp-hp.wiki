@@ -4,4 +4,4 @@ Welcome to the esp-hp wiki!
 
 [ビルド環境更新手順](update-environment)
 
-[ビルド環境構築時のメモ（Vue CLI 2）](create-environment-vue-cli-2)
+[ビルド環境構築時のメモ](create-environment-vue-cli-3)
