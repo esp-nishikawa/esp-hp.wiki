@@ -64,9 +64,6 @@ docker cp esp-hp-build-container:/opt/esp-hp/dist/. ./dist
 - TOPページの画像がずれる
 <br>dist/js/chunk-vendors.xxx.js：`(this.windowBottom-this.elOffsetTop)`⇒`(this.windowBottom-this.$el.offsetTop)`
 
-- サイズ変更でスクロールバーが消える
-<br>dist/js/chunk-vendors.xxx.js：`fullscreen:function(t){t?this.hideScroll():this.showScroll()}`⇒削除
-
 ### 後始末
 
 - コンテナの停止
@@ -104,7 +101,6 @@ docker cp src/. esp-hp-build-container:/opt/esp-hp/src
 ```
 docker start esp-hp-build-container
 docker attach esp-hp-build-container
-[Enter]
 ```
 
 ### 確認用ビルド
