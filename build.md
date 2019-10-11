@@ -7,15 +7,15 @@
 
 - Windowsなら[Docker Toolbox](https://docs.docker.com/toolbox/toolbox_install_windows/)をインストール
 
-    - 試してませんが、Windows以外でも手順はほぼ変わらないと思います。
+> 試してませんが、Windows以外でも手順はほぼ変わらないと思います。
 
 - `Docker Quickstart Terminal`を立ち上げる
 
-    - CPUの仮想化機能が有効になっていない場合はエラーになるので、BIOSの設定で有効にしてください。
+> CPUの仮想化機能が有効になっていない場合はエラーになるので、BIOSの設定で有効にしてください。
 
 ### ソースの準備
 
-- [Git Hub](https://github.com/esp-nishikawa/esp-hp)から`Clone or download`→`Download ZIP`を選択して
+- [Git Hub](https://github.com/esp-nishikawa/esp-hp)から`Clone or download`を選択して
 ソースをダウンロードし、適当な場所に`esp-hp`フォルダを作成して展開
 
 - `Docker Quickstart Terminal`で、準備した`esp-hp`に移動しておく
@@ -28,91 +28,103 @@ cd "C:\Users\Public\Downloads\esp-hp"
 
 ### イメージ作成
 
-- イメージ`esp-hp-build-image`を作成
+- 以下のコマンドでイメージをビルド
 ```
-docker build --pull -t esp-hp-build-image .
-```
-
-- 上記実行すると、ベースとなるビルド環境のイメージが[Docker Hub](https://hub.docker.com/r/espnishikawa/esp-hp-build/)からダウンロードされる
-<br>※接続に失敗する場合は、以下で仮想マシンの再起動と設定のリフレッシュをしてみる
-```
-docker-machine restart default
-eval $(docker-machine env default)
+docker-compose build
 ```
 
-### コンテナ作成・起動
+> 接続に失敗する場合は、以下で仮想マシンの再起動と設定のリフレッシュをしてみる
+> ```
+> docker-machine restart default
+> eval $(docker-machine env default)
+> ```
 
-- コンテナ`esp-hp-build-container`を作成して起動
+### 動作確認
+
+- 以下のコマンドでコンテナを作成・起動
 ```
-docker run -id --name esp-hp-build-container -p 8080:8080 esp-hp-build-image
+docker-compose up
 ```
+
 - 起動後、ブラウザで`http://192.168.99.100:8080`にアクセスすると動作確認できる
-<br>※`192.168.99.100`の部分は仮想マシンのIPアドレスなので以下で調べられる
+> `192.168.99.100`の部分は仮想マシンのIPアドレスなので以下で調べられる
+> ```
+> docker-machine ip
+> ```
+
+- `Ctrl`+`C`で、サーバーを終了
+
+- 以下のコマンドでコンテナを停止・削除
 ```
-docker-machine ip
+docker-compose down
 ```
 
-### コンテナからビルドしたファイルを取得
+> イメージも削除する場合は以下
+> ```
+> docker-compose down --rmi all
+> ```
 
-- コンテナ`esp-hp-build-container`の`/opt/esp-hp/dist`配下のファイル一式を、ローカルの`esp-hp/dist`に転送
+### 本番用にビルド
+
+- 以下のコマンドでソースをビルド
 ```
-docker cp esp-hp-build-container:/opt/esp-hp/dist/. ./dist
-```
-- `esp-hp/dist`配下のファイル一式をそのまま本番環境の`htdocs`にアップロード
-
-### 気になる場合はコードを修正
-- TOPページの画像がずれる
-<br>dist/js/chunk-vendors.xxx.js：`(this.windowBottom-this.elOffsetTop)`⇒`(this.windowBottom-this.$el.offsetTop)`
-
-### 後始末
-
-- コンテナの停止
-```
-docker stop esp-hp-build-container
+docker-compose run --rm web npm run build
 ```
 
-- コンテナの削除
-```
-docker rm esp-hp-build-container
-```
+- `esp-hp/dist`配下に作成されたファイル一式をそのまま本番環境にアップロード
 
-- イメージの削除
-```
-docker rmi esp-hp-build-image
-```
+
 
 ***
-## （参考）ソースの修正・動作確認を繰り返す場合の個別手順
+## （参考）その他手順のメモ
 
-### コンテナ作成
-- ベースとなるイメージから直接コンテナ`esp-hp-build-container`を作成
-```
-docker create -it --name esp-hp-build-container -p 8080:8080 espnishikawa/esp-hp-build:latest /bin/bash
-```
+### コンテナを個別に削除
 
-### ソースをコンテナに転送
-- ローカルの`esp-hp/src`配下のファイル一式を、コンテナ`esp-hp-build-container`の`/opt/esp-hp/src`に転送
+- コンテナ一覧を表示して`CONTAINER_ID`を確認
 ```
-docker cp src/. esp-hp-build-container:/opt/esp-hp/src
+docker container ls -a
 ```
 
-### コンテナ起動・接続
-- コンテナ`esp-hp-build-container`を起動して接続
+- `CONTAINER_ID`を指定して削除
 ```
-docker start esp-hp-build-container
-docker attach esp-hp-build-container
+docker container rm CONTAINER_ID
 ```
 
-### 確認用ビルド
-- コンテナ上で確認用にビルドしてサーバを立ち上げる
+### イメージを個別に削除
+
+- イメージ一覧を表示して`IMAGE_ID`を確認
 ```
-cd /opt/esp-hp
-npm run serve
+docker image ls
 ```
 
-### 本番用ビルド
-- コンテナ上で本番用にビルドして`dist`を出力
+- `IMAGE_ID`を指定して削除
 ```
-cd /opt/esp-hp
-npm run build
+docker image rm IMAGE_ID
+```
+
+### 不要なコンテナ、イメージを一括削除
+
+- 停止コンテナ・未利用イメージ・未利用ボリュームを一括削除する
+```
+docker system prune
+```
+
+### パッケージの更新・追加など
+
+- 以下のコマンドでコンテナに入る
+```
+docker-compose run --rm web sh
+```
+
+- アップデートやインストールなど必要に応じて実施
+```
+npm install -g npm-check-updates
+ncu -u -i
+npm install
+exit
+```
+
+- 更新された`package.json`と`package-lock.json`でイメージをビルド
+```
+docker-compose build
 ```
