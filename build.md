@@ -68,7 +68,7 @@ docker-compose down
 
 - 以下のコマンドでソースをビルド
 ```
-docker-compose run --rm web npm run build
+docker-compose run --rm web yarn build
 ```
 
 - `esp-hp/dist`配下に作成されたファイル一式をそのまま本番環境にアップロード
@@ -118,13 +118,11 @@ docker-compose run --rm web sh
 
 - アップデートやインストールなど必要に応じて実施
 ```
-npm install -g npm-check-updates
-ncu -u -i
-npm install
+yarn upgrade-interactive --latest
 exit
 ```
 
-- 更新された`package.json`と`package-lock.json`でイメージをビルド
+- 更新された`package.json`と`yarn.lock`でイメージをビルド
 ```
 docker-compose build
 ```
