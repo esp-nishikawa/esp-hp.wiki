@@ -15,7 +15,7 @@ npm install -g @vue/cli
 cd /opt
 vue create esp-hp
 ? Please pick a preset: default (babel, eslint)
-? Pick the package manager to use when installing dependencies: NPM
+? Pick the package manager to use when installing dependencies: Yarn
 ```
 
 - Vuetify追加
@@ -27,8 +27,8 @@ vue add vuetify
 
 - モジュールのインストール
 ```
-npm install vue-router --save
-npm install axios --save
+yarn add vue-router
+yarn add axios
 ```
 
 - 既存のソースを削除
@@ -55,8 +55,8 @@ docker container attach esp-hp-build
 - コンテナ上で確認用にビルド
 ```
 cd /opt/esp-hp
-npm run serve
-npm run build
+yarn serve
+yarn build
 exit
 ```
 
@@ -64,7 +64,7 @@ exit
 ```
 docker container cp esp-hp-build:/opt/esp-hp/dist/. ./dist
 docker container cp esp-hp-build:/opt/esp-hp/package.json package.json
-docker container cp esp-hp-build:/opt/esp-hp/package-lock.json package-lock.json
+docker container cp esp-hp-build:/opt/esp-hp/yarn.lock yarn.lock
 ```
 
 - イメージに保存しておく場合
