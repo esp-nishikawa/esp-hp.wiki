@@ -18,6 +18,8 @@
 - [Git Hub](https://github.com/esp-nishikawa/esp-hp)から`Clone or download`を選択して
 ソースをダウンロードし、適当な場所に`esp-hp`フォルダを作成して展開
 
+> Windowsの場合は、`C:\Users`配下じゃないとボリュームのマウントがうまくいきません。
+
 - `Docker Quickstart Terminal`で、準備した`esp-hp`に移動しておく
 ```
 cd "C:\Users\Public\Downloads\esp-hp"
