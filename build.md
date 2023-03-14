@@ -5,13 +5,7 @@
 
 ### Dockerインストール
 
-- Windowsなら[Docker Toolbox](https://docs.docker.com/toolbox/toolbox_install_windows/)をインストール
-
-> 試してませんが、Windows以外でも手順はほぼ変わらないと思います。
-
-- `Docker Quickstart Terminal`を立ち上げる
-
-> CPUの仮想化機能が有効になっていない場合はエラーになるので、BIOSの設定で有効にしてください。
+- [Docker Desktop](https://docs.docker.com/desktop/)をインストール
 
 ### ソースの準備
 
@@ -20,7 +14,7 @@
 
 > Windowsの場合は、`C:\Users`配下じゃないとボリュームのマウントがうまくいきません。
 
-- `Docker Quickstart Terminal`で、準備した`esp-hp`に移動しておく
+- 準備した`esp-hp`に移動
 ```
 cd "C:\Users\Public\Downloads\esp-hp"
 ```
@@ -35,12 +29,6 @@ cd "C:\Users\Public\Downloads\esp-hp"
 docker-compose build
 ```
 
-> 接続に失敗する場合は、以下で仮想マシンの再起動と設定のリフレッシュをしてみる
-> ```
-> docker-machine restart default
-> eval $(docker-machine env default)
-> ```
-
 ### 動作確認
 
 - 以下のコマンドでコンテナを作成・起動
@@ -48,11 +36,7 @@ docker-compose build
 docker-compose up
 ```
 
-- 起動後、ブラウザで`http://192.168.99.100:8080`にアクセスすると動作確認できる
-> `192.168.99.100`の部分は仮想マシンのIPアドレスなので以下で調べられる
-> ```
-> docker-machine ip
-> ```
+- 起動後、ブラウザで`[http://localhost:8080](http://localhost:8080)`にアクセス
 
 - `Ctrl`+`C`で、サーバーを終了
 
