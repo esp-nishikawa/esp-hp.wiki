@@ -36,7 +36,7 @@ docker-compose build
 docker-compose up
 ```
 
-- 起動後、ブラウザで`[http://localhost:8080](http://localhost:8080)`にアクセス
+- 起動後、ブラウザで[http://localhost:8080](http://localhost:8080)にアクセス
 
 - `Ctrl`+`C`で、サーバーを終了
 
