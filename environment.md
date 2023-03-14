@@ -14,7 +14,7 @@ npm install -g @vue/cli
 ```
 cd /opt
 vue create esp-hp
-? Please pick a preset: default (babel, eslint)
+? Please pick a preset: Default ([Vue 2] babel, eslint)
 ? Pick the package manager to use when installing dependencies: Yarn
 ```
 
@@ -22,12 +22,12 @@ vue create esp-hp
 ```
 cd esp-hp
 vue add vuetify
-? Choose a preset: Default (recommended)
+? Choose a preset: Vuetify 2 - Vue CLI (recommended)
 ```
 
 - モジュールのインストール
 ```
-yarn add vue-router
+yarn add vue-router@3
 yarn add axios
 ```
 
@@ -40,10 +40,10 @@ exit
 
 - ソースをコンテナに転送
 ```
-docker container cp vue.config.js esp-hp-build:/opt/esp-hp/vue.config.js
-docker container cp babel.config.js esp-hp-build:/opt/esp-hp/babel.config.js
 docker container cp public/. esp-hp-build:/opt/esp-hp/public
 docker container cp src/. esp-hp-build:/opt/esp-hp/src
+docker container cp vue.config.js esp-hp-build:/opt/esp-hp/vue.config.js
+docker container cp babel.config.js esp-hp-build:/opt/esp-hp/babel.config.js
 ```
 
 - コンテナを起動して接続
