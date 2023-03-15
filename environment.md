@@ -7,7 +7,7 @@ docker container run -it --name esp-hp-build -p 8080:8080 node:lts-alpine /bin/s
 
 - vue-cliインストール
 ```
-npm install -g @vue/cli
+yarn global add @vue/cli
 ```
 
 - プロジェクト作成
@@ -27,8 +27,9 @@ vue add vuetify
 
 - モジュールのインストール
 ```
-yarn add vue-router@3
+yarn add vue-router@^3.0.0
 yarn add axios
+yarn add --dev jest
 ```
 
 - 既存のソースを削除
